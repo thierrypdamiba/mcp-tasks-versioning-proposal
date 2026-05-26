@@ -44,6 +44,13 @@ runtime failures instead.
    nothing lets it declare the floor its behavior requires. The mismatch is detectable in
    principle at negotiation, but the protocol gives it nowhere to be stated.
 
+This is not hypothetical. The Agents WG's own survey of production agent-backed tools
+([`mcp-agent-tools.md`][agent-tools]) documents that real servers already diverge on exactly the
+axes Tasks grows along — mid-flight steering, cancellation, and `input_required` handling — and
+[SEP-2669][sep-2669] is actively adding task steer/pause/resume. As Tasks accretes these additive
+surfaces, an implementation needs a way to advertise *which* of them it supports; today it
+cannot, so a client either assumes the lowest common denominator or learns by trial and error.
+
 Neither gap is unique to Tasks, but Tasks feels both acutely and first. SEP-2133 deliberately
 deferred extension versioning ("Extensions **SHOULD** be versioned, but exact versioning
 approach is not specified here") and dependency declaration (§"Not Specified", items 1–2). This
@@ -277,5 +284,7 @@ before this SEP can advance to review, per [SEP-2133 §Creation][sep-2133].
 [issue-1848]: https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1848
 [issue-1849]: https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1849
 [exp-tasks]: https://github.com/modelcontextprotocol/experimental-ext-tasks
+[agent-tools]: https://github.com/modelcontextprotocol/agents-wg/blob/main/docs/research/mcp-agent-tools.md
+[sep-2669]: https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2669
 [lifecycle]: https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle
 [bcp14]: https://www.rfc-editor.org/info/bcp14
